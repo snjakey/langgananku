@@ -1,0 +1,6 @@
+[
+  {"id": "home", "title": "Beranda", "order": 1},
+  {"id": "form", "title": "Tambah / Ubah", "order": 2},
+  {"id": "detail", "title": "Detail Langganan", "order": 3},
+  {"id": "empty", "title": "Beranda Kosong", "order": 4}
+]

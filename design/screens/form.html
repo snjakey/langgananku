@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Langgananku — Tambah langganan</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .field { padding: 13px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+  .field .flabel { font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: .4px; text-transform: uppercase; }
+  .field .fvalue { font-size: 15px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+  .chip { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: #64748B; background: #fff; }
+  .chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .seg { display: flex; background: #F1F5F9; border-radius: 13px; padding: 4px; }
+  .seg div { flex: 1; text-align: center; font-size: 13px; font-weight: 700; color: #64748B; padding: 8px 0; border-radius: 10px; }
+  .seg .on { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(15,23,42,.08); }
+  .switch { width: 44px; height: 26px; border-radius: 99px; background: var(--mint); position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+  .switch::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="icons">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="#0F172A"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#0F172A"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#0F172A"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#0F172A"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 10.2a1.1 1.1 0 100-2.2 1.1 1.1 0 000 2.2Z" fill="#0F172A"/><path d="M4.4 6.2a5.2 5.2 0 017.2 0" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M1.7 3.5a9 9 0 0112.6 0" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#0F172A" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="#0F172A"/><path d="M23 4v4a2.2 2.2 0 000-4Z" fill="#0F172A" opacity=".45"/></svg>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="pad row between" style="height:50px;">
+      <div style="width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div style="font-size:15px;font-weight:800;letter-spacing:-0.2px">Tambah langganan</div>
+      <div style="width:36px"></div>
+    </div>
+
+    <div class="pad" style="padding-top:6px;padding-bottom:10px">
+      <div style="font-size:22px;font-weight:800;letter-spacing:-0.6px;line-height:1.2">Langganan baru,<br><span style="color:var(--mint)">catat sekarang.</span></div>
+      <div class="small muted" style="margin-top:6px">Isi detailnya supaya total dan pengingat otomatis akurat.</div>
+    </div>
+
+    <div class="pad" style="flex:1;overflow:hidden">
+      <div class="field">
+        <div class="flabel">Nama langganan</div>
+        <div class="row between" style="margin-top:3px">
+          <div class="row gap-2">
+            <div style="width:26px;height:26px;border-radius:8px;background:#1DB954;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800">S</div>
+            <div class="fvalue" style="margin-top:0">Spotify Premium</div>
+          </div>
+          <span class="tiny muted">12/60</span>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px">
+        <div class="flabel">Biaya tagihan</div>
+        <div class="row" style="margin-top:2px;align-items:baseline">
+          <span style="font-size:14px;font-weight:700;color:#64748B;margin-right:5px">Rp</span>
+          <span style="font-size:24px;font-weight:800;letter-spacing:-.6px">54.900</span>
+          <span class="tiny muted" style="margin-left:auto">/ siklus</span>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="flabel" style="font-size:11px;font-weight:700;color:#94A3B8;letter-spacing:.4px;padding-left:2px;margin-bottom:7px">KATEGORI</div>
+        <div class="row" style="gap:7px;flex-wrap:wrap">
+          <span class="chip">Hiburan</span>
+          <span class="chip on">Musik</span>
+          <span class="chip">Produktivitas</span>
+          <span class="chip">Cloud</span>
+          <span class="chip">Kesehatan</span>
+          <span class="chip">Lainnya</span>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="flabel" style="font-size:11px;font-weight:700;color:#94A3B8;letter-spacing:.4px;padding-left:2px;margin-bottom:7px">SIKLUS TAGIHAN</div>
+        <div class="seg"><div class="on">Bulanan</div><div>Tahunan</div></div>
+      </div>
+
+      <div class="row gap-2" style="margin-top:12px">
+        <div class="field grow" style="padding:11px 13px">
+          <div class="flabel">Tanggal mulai</div>
+          <div class="row between" style="margin-top:4px">
+            <span class="fvalue" style="font-size:13px">14 Des 2026</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#10B981" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="field" style="width:150px;padding:11px 13px">
+          <div class="flabel">Patungan</div>
+          <div class="row between" style="margin-top:4px">
+            <span style="width:22px;height:22px;border-radius:7px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-weight:800;color:#64748B">−</span>
+            <span style="font-size:14px;font-weight:800">3 <span class="tiny muted" style="font-weight:600">org</span></span>
+            <span style="width:22px;height:22px;border-radius:7px;background:var(--mint-soft);display:flex;align-items:center;justify-content:center;font-weight:800;color:#047857">+</span>
+          </div>
+        </div>
+      </div>
+      <div class="tiny muted" style="text-align:right;margin-top:5px;padding-right:3px">≈ <b style="color:#334155">Rp18.300</b> per orang</div>
+
+      <div class="card row between" style="margin-top:10px;padding:12px 14px;border-radius:16px">
+        <div>
+          <div style="font-size:13px;font-weight:800">Langganan aktif</div>
+          <div class="tiny muted" style="margin-top:2px">Nonaktif tidak masuk total bulanan</div>
+        </div>
+        <div class="switch"></div>
+      </div>
+
+      <div class="row gap-2" style="margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--amber-soft);color:#92400E">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3h.01M10.3 3.9L2.6 17.2A2 2 0 004.3 20h15.4a2 2 0 001.7-2.8L13.7 3.9a2 2 0 00-3.4 0Z" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span style="font-size:11px;font-weight:600;line-height:1.35">Pengingat otomatis muncul 3 hari sebelum tanggal tagihan.</span>
+      </div>
+    </div>
+
+    <div style="padding:12px 20px 24px;background:linear-gradient(180deg,rgba(245,247,251,0),#F5F7FB 26%)">
+      <div style="height:52px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;box-shadow:0 12px 24px rgba(15,23,42,.18)">
+        Simpan langganan
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

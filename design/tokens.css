@@ -1,0 +1,177 @@
+:root {
+  /* Warna */
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef2f8;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #7c8aa0;
+  --line: #e6ebf3;
+  --mint: #10b981;
+  --mint-soft: #d9f7ec;
+  --navy: #0f172a;
+  --navy-2: #1e293b;
+  --indigo: #4f46e5;
+  --amber: #f59e0b;
+  --amber-soft: #fef3c7;
+  --red: #e11d48;
+  --red-soft: #ffe4e9;
+  --purple: #8b5cf6;
+  --blue: #3b82f6;
+  --pink: #ec4899;
+  --sky: #0ea5e9;
+
+  /* Tipografi */
+  --font: "Segoe UI Variable Display", "Segoe UI", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-17: 17px;
+  --fs-20: 20px;
+  --fs-26: 26px;
+  --fs-34: 34px;
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  /* Radius & bayangan */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.10);
+  --shadow-mint: 0 10px 24px rgba(16, 185, 129, 0.28);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.phone {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.statusbar {
+  height: 44px;
+  padding: 14px 24px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  flex: 0 0 auto;
+  z-index: 10;
+}
+.statusbar .icons { display: flex; gap: 5px; align-items: center; }
+.statusbar.on-dark { color: #fff; }
+.statusbar svg { display: block; }
+
+.safe-top { height: 4px; }
+
+.screen {
+  flex: 1 1 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pad { padding-left: var(--s-5); padding-right: var(--s-5); }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(230, 235, 243, 0.8);
+}
+
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+.muted { color: var(--muted); }
+.tiny { font-size: var(--fs-11); }
+.small { font-size: var(--fs-12); }
+.label { font-size: var(--fs-13); font-weight: 600; color: var(--ink-2); }
+
+.icon-tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--r-pill);
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill.mint { background: var(--mint-soft); color: #047857; }
+.pill.amber { background: var(--amber-soft); color: #b45309; }
+.pill.gray { background: var(--surface-soft); color: var(--muted); }
+.pill.dark { background: rgba(255, 255, 255, 0.14); color: #d1fae5; }
+
+.fab {
+  position: absolute;
+  right: 20px;
+  bottom: 26px;
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-mint);
+  z-index: 20;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.section-title h3 { font-size: var(--fs-15); font-weight: 800; letter-spacing: -0.2px; }
+.section-title a, .section-title span { font-size: var(--fs-12); font-weight: 700; color: var(--mint); text-decoration: none; }
+
+/* Reveal animasi untuk screenshot (statis di Chrome headless) */
+.fade-up { opacity: 1; }
