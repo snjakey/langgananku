@@ -6,7 +6,7 @@ Aplikasi Flutter berbahasa Indonesia untuk mencatat langganan digital (streaming
 
 ## Coba langsung
 
-- **Web / PWA online:** <https://snjakey.github.io/langgananku/?demo=1> — bisa dibuka dari iPhone, Android, atau laptop mana pun. Di iPhone bisa **Share → Add to Home Screen**.
+- **Web / PWA online:** <https://snjakey.github.io/langgananku/?demo=1> — Di iPhone **Share → Add to Home Screen**.
 - **Unduh APK Android (52,6 MB):** <https://github.com/snjakey/langgananku/releases/download/v1.0.0/Langgananku.apk> · halaman [Releases v1.0.0](https://github.com/snjakey/langgananku/releases/tag/v1.0.0)
 
 ## Screenshot
