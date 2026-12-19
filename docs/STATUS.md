@@ -6,14 +6,17 @@ Terakhir diperbarui: 19 Desember 2026 · 16:20 WIB
 **Langgananku** adalah aplikasi pelacak langganan digital berbahasa Indonesia. Semua data disimpan lokal di perangkat dengan `shared_preferences`; tidak ada akun, backend, atau jaringan yang dibutuhkan. Dibangun dengan Flutter, Riverpod 3, go_router, dan Material 3.
 
 - Platform: **Android + web (PWA)**
-- APK siap pasang: **`app/dist/Langgananku.apk`** (52,6 MB)
+- **Demo publik (GitHub Pages):** **https://snjakey.github.io/langgananku/?demo=1**
+- **Unduh APK (GitHub Releases v1.0.0):** **https://github.com/snjakey/langgananku/releases/download/v1.0.0/Langgananku.apk**
+- Repo GitHub: **https://github.com/snjakey/langgananku**
+- APK siap pasang (lokal): **`app/dist/Langgananku.apk`** (52,6 MB)
 - Build web release (PWA): `app/build/web` — bisa di-*Add to Home Screen* di iPhone
 - Dashboard builder: **http://localhost:4000**
 - Aplikasi web (server statis): **http://localhost:8080/?demo=1#/**
 - Aplikasi web dari iPhone (WiFi sama): **http://192.168.1.3:8090/?demo=1#/**
 
 ## PWA — pasang di Home Screen iPhone
-Build web Langgananku sudah berupa **Progressive Web App**: ikon sendiri, judul **Langgananku**, tampilan *standalone* tanpa address bar Safari, dan splash screen untuk iPhone.
+Build web Langgananku sudah berupa **Progressive Web App**: ikon sendiri, judul **Langgananku**, tampilan *standalone* tanpa address bar Safari, dan splash screen untuk iPhone. Versi publik di-host di **GitHub Pages** (branch `gh-pages`, build `--base-href /langgananku/`): **https://snjakey.github.io/langgananku/?demo=1** — verifikasi PWA di URL publik 35/35 lulus.
 
 | Komponen | Isi |
 |---|---|

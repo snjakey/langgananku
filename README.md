@@ -4,6 +4,11 @@ Aplikasi Flutter berbahasa Indonesia untuk mencatat langganan digital (streaming
 
 **Flutter 3.47 · Android + Web (PWA) · 41/41 tes lulus · `flutter analyze` bersih**
 
+## Coba langsung
+
+- **Web / PWA online:** <https://snjakey.github.io/langgananku/?demo=1> — bisa dibuka dari iPhone, Android, atau laptop mana pun. Di iPhone bisa **Share → Add to Home Screen**.
+- **Unduh APK Android (52,6 MB):** <https://github.com/snjakey/langgananku/releases/download/v1.0.0/Langgananku.apk> · halaman [Releases v1.0.0](https://github.com/snjakey/langgananku/releases/tag/v1.0.0)
+
 ## Screenshot
 
 | Beranda | Tambah / Ubah | Detail | Beranda kosong | Ikon PWA iPhone |
@@ -95,6 +100,10 @@ APK release ditandatangani dengan debug key bawaan Flutter — cukup untuk demo/
 ## PWA di iPhone (Add to Home Screen)
 
 Build web sudah berupa PWA: ikon sendiri, judul **Langgananku**, tampilan standalone tanpa address bar Safari, dan splash screen iPhone.
+
+**Online (tanpa laptop):** buka <https://snjakey.github.io/langgananku/?demo=1> di **Safari** iPhone → **Share → Add to Home Screen → Add**. Halaman ini di-host di GitHub Pages (branch `gh-pages`).
+
+**Lokal (satu WiFi):**
 
 ```powershell
 node tools/serve-lan.mjs app/build/web     # port 8090, bisa diakses dari WiFi yang sama
