@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Langgananku — Flyer A5</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  @page { size: 148mm 210mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 148mm; height: 210mm; }
+  body {
+    font-family: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+    background: #ffffff; color: #0f172a; overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 148mm; height: 210mm; position: relative; overflow: hidden;
+    background: #f5f7fb;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 124mm; overflow: hidden;
+    background:
+      radial-gradient(circle at 88% 6%, rgba(16,185,129,.26), transparent 38%),
+      radial-gradient(circle at 2% 96%, rgba(79,70,229,.22), transparent 40%),
+      linear-gradient(150deg, #071120 0%, #0c1c30 58%, #081625 100%);
+    color: #f5f9fd;
+    padding: 10mm 11mm 0;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px);
+    background-size: 33px 33px;
+    mask-image: radial-gradient(circle at 24% 34%, black, transparent 76%);
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; position: relative; z-index: 3; }
+  .logo {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, #34d399, #0ea5e9);
+    display: grid; place-items: center; font-size: 15px; font-weight: 800; color: #04221b;
+    box-shadow: 0 6px 18px rgba(16,185,129,.4);
+  }
+  .brand .nm { font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+  .brand .tg { font-size: 7.5px; letter-spacing: .6px; color: #90a6bc; font-weight: 600; text-transform: uppercase; }
+
+  .kicker {
+    position: relative; z-index: 3; margin-top: 17mm;
+    font-size: 7.5px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; color: #6ee7b7;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .kicker::before { content: ""; width: 16px; height: 1.6px; background: #34d399; border-radius: 2px; }
+  h1 {
+    position: relative; z-index: 3; margin-top: 4.5mm;
+    font-size: 31px; line-height: 1.06; letter-spacing: -1.2px; font-weight: 800;
+    width: 84mm; color: #f8fbff;
+  }
+  h1 em { font-style: normal; color: #34d399; }
+  .sub {
+    position: relative; z-index: 3; margin-top: 4mm;
+    width: 79mm; font-size: 9.5px; line-height: 1.6; color: #a9bdd1; font-weight: 500;
+  }
+  .chips { position: relative; z-index: 3; display: flex; gap: 5px; margin-top: 5mm; flex-wrap: wrap; width: 82mm; }
+  .chip {
+    border: 1px solid rgba(110,231,183,.3); background: rgba(16,185,129,.1);
+    color: #a7f3d0; font-size: 7px; font-weight: 700; letter-spacing: .3px;
+    border-radius: 99px; padding: 3.5px 7px;
+  }
+
+  .phone-wrap { position: absolute; z-index: 2; right: -6mm; top: 40mm; width: 62mm; transform: rotate(-5deg); }
+  .phone {
+    width: 100%; border-radius: 9mm; padding: 2.2mm;
+    background: linear-gradient(160deg, #21405a, #0a1626 60%);
+    border: 1px solid rgba(148,163,184,.28);
+    box-shadow: 0 9mm 18mm rgba(0,0,0,.5);
+  }
+  .phone img { width: 100%; display: block; border-radius: 7mm; background: #f5f7fb; }
+
+  /* BODY */
+  .body { position: relative; padding: 6mm 11mm 0; }
+  .body h2 { font-size: 12.5px; letter-spacing: -.3px; font-weight: 800; color: #0f172a; }
+  .body .lead { font-size: 8px; color: #64748b; margin-top: 1.2mm; font-weight: 500; }
+  .features { margin-top: 4.5mm; display: flex; flex-direction: column; gap: 2.6mm; }
+  .feat { display: flex; align-items: center; gap: 3.4mm; }
+  .ficon {
+    width: 9mm; height: 9mm; border-radius: 2.8mm; flex: 0 0 auto;
+    background: #e7fbf3; border: 1px solid #c9f5e3;
+    display: grid; place-items: center; font-size: 12px;
+  }
+  .feat .ft { font-size: 8.6px; font-weight: 800; color: #12283e; }
+  .feat .fs { font-size: 7.4px; color: #64748b; margin-top: .6mm; line-height: 1.35; }
+
+  .cta-box {
+    margin-top: 4mm; display: flex; align-items: center; justify-content: space-between;
+    background: #0f172a; border-radius: 4mm; padding: 3.4mm 4.5mm;
+    box-shadow: 0 3mm 8mm rgba(15,23,42,.16);
+    position: relative; overflow: hidden;
+  }
+  .cta-box::before {
+    content: ""; position: absolute; right: -10mm; top: -16mm; width: 42mm; height: 42mm; border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,.32), transparent 68%);
+  }
+  .cta-box .t { font-size: 10.5px; font-weight: 800; color: #f7fbff; letter-spacing: -.2px; }
+  .cta-box .s { font-size: 6.8px; color: #94a9bf; margin-top: .8mm; font-weight: 500; }
+  .cta-pill {
+    background: #10b981; color: #04241a; font-size: 8px; font-weight: 800;
+    border-radius: 99px; padding: 2.8mm 4.4mm; white-space: nowrap;
+    box-shadow: 0 2mm 6mm rgba(16,185,129,.35);
+  }
+
+  .footer {
+    position: absolute; left: 11mm; right: 11mm; bottom: 4.5mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 6.3px; color: #94a3b8; font-weight: 600;
+    border-top: 1px solid #e2e8f0; padding-top: 3mm;
+  }
+  .footer .mint { color: #059669; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="brand">
+      <div class="logo">L</div>
+      <div>
+        <div class="nm">Langgananku</div>
+        <div class="tg">Pelacak langganan digital</div>
+      </div>
+    </div>
+
+    <div class="kicker">Satu aplikasi, semua tagihan</div>
+    <h1>Semua langganan, <em>satu tempat.</em></h1>
+    <p class="sub">Catat Netflix, Spotify, Canva, iCloud, dan langganan lain. Lihat total bulanan, tagihan terdekat, dan biaya patungan per orang — tanpa ribet.</p>
+    <div class="chips">
+      <span class="chip">Total otomatis</span>
+      <span class="chip">Pengingat 3 hari</span>
+      <span class="chip">Patungan adil</span>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <img src="../.builder/artifacts/build/web/home.png" alt="Beranda Langgananku">
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <h2>Kenapa Langgananku?</h2>
+    <p class="lead">Dibuat untuk kamu yang punya banyak langganan dan suka patungan.</p>
+
+    <div class="features">
+      <div class="feat">
+        <div class="ficon">📊</div>
+        <div>
+          <div class="ft">Tahu total pengeluaran sebenarnya</div>
+          <div class="fs">Langganan tahunan otomatis dihitung ke nilai bulanan.</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ficon">🔔</div>
+        <div>
+          <div class="ft">Tidak ada tagihan yang terlewat</div>
+          <div class="fs">Badge “X hari lagi” muncul 3 hari sebelum jatuh tempo.</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ficon">🤝</div>
+        <div>
+          <div class="ft">Patungan jadi gampang</div>
+          <div class="fs">Biaya per orang dibulatkan ke atas per Rp100.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <div class="t">Mulai rapikan langgananmu hari ini.</div>
+        <div class="s">Gratis · tanpa akun · data tersimpan di perangkat</div>
+      </div>
+      <div class="cta-pill">Coba sekarang →</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Langgananku · Flutter + Riverpod</span>
+    <span>Antarmuka <span class="mint">100% bahasa Indonesia</span> · bisa offline</span>
+  </div>
+</div>
+</body>
+</html>

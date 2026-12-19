@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Langgananku — Brosur Trifold</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 297mm; }
+  body {
+    font-family: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet {
+    width: 297mm; height: 210mm; display: flex; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .panel { width: 99mm; height: 210mm; padding: 11mm 9mm; position: relative; overflow: hidden; flex: 0 0 auto; }
+
+  /* ===== OUTSIDE (dark) ===== */
+  .outside {
+    background:
+      radial-gradient(circle at 92% 6%, rgba(16,185,129,.25), transparent 40%),
+      radial-gradient(circle at 5% 96%, rgba(79,70,229,.2), transparent 42%),
+      linear-gradient(150deg, #071120, #0c1c30 55%, #081625);
+    color: #f3f8fd;
+  }
+  .outside .panel { border-right: 1px dashed rgba(148,163,184,.18); }
+  .outside .panel:last-child { border-right: 0; }
+  .brand { display: flex; align-items: center; gap: 3mm; }
+  .logo {
+    width: 12mm; height: 12mm; border-radius: 3.6mm;
+    background: linear-gradient(135deg, #34d399, #0ea5e9);
+    display: grid; place-items: center; font-size: 18px; font-weight: 800; color: #04221b;
+    box-shadow: 0 2mm 6mm rgba(16,185,129,.35);
+  }
+  .brand .nm { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+  .brand .tg { font-size: 6.5px; letter-spacing: .7px; color: #90a6bc; text-transform: uppercase; font-weight: 600; }
+
+  .kicker {
+    margin-top: 18mm; font-size: 7px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: #6ee7b7; display: flex; align-items: center; gap: 2mm;
+  }
+  .kicker::before { content: ""; width: 7mm; height: .5mm; background: #34d399; border-radius: 2px; }
+  .cover h1 {
+    margin-top: 4mm; font-size: 34px; line-height: 1.05; letter-spacing: -1.4px; font-weight: 800;
+    width: 82mm; color: #f9fcff;
+  }
+  .cover h1 em { font-style: normal; color: #34d399; }
+  .cover .sub { margin-top: 4mm; font-size: 9.5px; line-height: 1.6; color: #a9bdd1; width: 78mm; font-weight: 500; }
+  .chips { display: flex; gap: 1.6mm; flex-wrap: wrap; margin-top: 4.5mm; width: 78mm; }
+  .chip {
+    font-size: 6.6px; font-weight: 700; color: #a7f3d0;
+    border: 1px solid rgba(110,231,183,.3); background: rgba(16,185,129,.1);
+    border-radius: 99px; padding: 1mm 2.2mm;
+  }
+  .cover .phone {
+    position: absolute; width: 57mm; right: 10mm; bottom: -22mm;
+    border-radius: 7mm; padding: 1.8mm; transform: rotate(-4deg);
+    background: linear-gradient(160deg, #21405a, #0a1626 60%);
+    border: 1px solid rgba(148,163,184,.28);
+    box-shadow: 0 8mm 16mm rgba(0,0,0,.5);
+  }
+  .cover .phone img { width: 100%; display: block; border-radius: 5.4mm; }
+  .cover .float {
+    position: absolute; z-index: 3; right: 54mm; bottom: 43mm;
+    background: rgba(8,21,36,.92); border: 1px solid rgba(251,191,36,.36);
+    border-radius: 2.6mm; padding: 1.8mm 2.6mm; font-size: 6.6px; font-weight: 800; color: #fde68a;
+    box-shadow: 0 3mm 8mm rgba(0,0,0,.35); white-space: nowrap;
+  }
+
+  .flap h3 { font-size: 12.5px; font-weight: 800; letter-spacing: -.3px; }
+  .flap p { font-size: 8px; line-height: 1.65; color: #a9bdd1; margin-top: 2.5mm; }
+  .flap .list { margin-top: 4mm; display: flex; flex-direction: column; gap: 2.4mm; }
+  .flap .li { display: flex; gap: 2.4mm; align-items: flex-start; font-size: 7.8px; line-height: 1.45; color: #c8d8e8; }
+  .flap .li b { color: #f1f7fd; font-weight: 700; }
+  .tick {
+    width: 4mm; height: 4mm; border-radius: 50%; background: rgba(16,185,129,.18);
+    border: 1px solid rgba(52,211,153,.4); color: #6ee7b7; display: grid; place-items: center;
+    font-size: 6.5px; flex: 0 0 auto; margin-top: .4mm;
+  }
+  .flap .mini-shot {
+    margin-top: 5mm; width: 40mm; border-radius: 5mm; padding: 1.4mm;
+    background: linear-gradient(160deg, #21405a, #0a1626 60%);
+    border: 1px solid rgba(148,163,184,.26);
+    box-shadow: 0 5mm 10mm rgba(0,0,0,.4);
+    transform: rotate(2.4deg);
+  }
+  .flap .mini-shot img { width: 100%; display: block; border-radius: 3.8mm; }
+
+  .back { display: flex; flex-direction: column; justify-content: space-between; }
+  .back .biglogo {
+    width: 16mm; height: 16mm; border-radius: 4.8mm;
+    background: linear-gradient(135deg, #34d399, #0ea5e9);
+    display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #04221b;
+    box-shadow: 0 3mm 8mm rgba(16,185,129,.4);
+  }
+  .back h2 { font-size: 22px; line-height: 1.12; letter-spacing: -.8px; font-weight: 800; margin-top: 5mm; }
+  .back h2 em { font-style: normal; color: #34d399; }
+  .back .desc { font-size: 8.2px; line-height: 1.65; color: #a9bdd1; margin-top: 3.5mm; }
+  .back .stats { display: flex; gap: 4mm; margin-top: 5mm; }
+  .stat .n { font-size: 15px; font-weight: 800; color: #6ee7b7; letter-spacing: -.4px; }
+  .stat .l { font-size: 6.2px; color: #8fa6bd; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; margin-top: .6mm; }
+  .quote {
+    margin-top: 6mm; border: 1px solid rgba(148,163,184,.16);
+    background: rgba(255,255,255,.035); border-radius: 3.5mm; padding: 4mm;
+  }
+  .quote .stars { color: #fbbf24; font-size: 7.5px; letter-spacing: 1.2px; }
+  .quote p { font-size: 7.8px; line-height: 1.55; color: #d7e5f2; margin-top: 2mm; font-style: italic; }
+  .quote .who { font-size: 6.3px; color: #8fa6bd; margin-top: 2mm; font-weight: 600; }
+  .back .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 1.6mm;
+    background: #10b981; color: #04241a; font-size: 8.6px; font-weight: 800;
+    padding: 2.8mm 4mm; border-radius: 99px; width: fit-content;
+    box-shadow: 0 2mm 6mm rgba(16,185,129,.35);
+  }
+  .back .fine { font-size: 6.2px; color: #7d93a9; line-height: 1.6; margin-top: 3mm; }
+  .back .rule { height: 1px; background: rgba(148,163,184,.16); margin: 5mm 0 4mm; }
+
+  /* ===== INSIDE (light) ===== */
+  .inside { background: #f5f7fb; color: #0f172a; }
+  .inside .panel { border-right: 1px solid #e4eaf2; }
+  .inside .panel:last-child { border-right: 0; }
+  .inside .eyebrow { font-size: 6.6px; letter-spacing: 1.8px; text-transform: uppercase; color: #059669; font-weight: 800; }
+  .inside h2 { font-size: 17px; line-height: 1.15; letter-spacing: -.5px; font-weight: 800; margin-top: 2mm; }
+  .inside p { font-size: 7.9px; line-height: 1.6; color: #55657a; margin-top: 2.5mm; }
+  .shot-frame {
+    margin-top: 4mm; width: 55mm; border-radius: 6mm; padding: 1.8mm; background: #0b1828;
+    border: 1px solid #dbe4ef; box-shadow: 0 5mm 12mm rgba(15,23,42,.14);
+  }
+  .shot-frame img { width: 100%; display: block; border-radius: 4.4mm; }
+
+  .steps { margin-top: 4mm; display: flex; flex-direction: column; gap: 4mm; }
+  .step { display: flex; gap: 3mm; }
+  .step .n {
+    width: 8mm; height: 8mm; border-radius: 2.6mm; flex: 0 0 auto;
+    background: #0f172a; color: #6ee7b7; display: grid; place-items: center;
+    font-size: 8px; font-weight: 800;
+  }
+  .step .t { font-size: 8.4px; font-weight: 800; color: #132a40; }
+  .step .d { font-size: 7.2px; line-height: 1.5; color: #64748b; margin-top: .8mm; }
+
+  .checklist { margin-top: 3.5mm; display: flex; flex-direction: column; gap: 2.6mm; }
+  .check { display: flex; gap: 2.4mm; align-items: flex-start; font-size: 7.7px; line-height: 1.45; color: #334155; }
+  .check .ok {
+    width: 3.8mm; height: 3.8mm; border-radius: 50%; background: #d9f7ec; color: #047857;
+    display: grid; place-items: center; font-size: 6px; font-weight: 800; flex: 0 0 auto; margin-top: .2mm;
+  }
+  .check b { color: #0f172a; }
+  .callout {
+    margin-top: 5mm; background: #0f172a; color: #f5f9fd; border-radius: 4mm;
+    padding: 4mm; position: relative; overflow: hidden;
+  }
+  .callout::after {
+    content: ""; position: absolute; right: -12mm; top: -14mm; width: 38mm; height: 38mm; border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,.34), transparent 68%);
+  }
+  .callout .t { font-size: 9.4px; font-weight: 800; line-height: 1.3; letter-spacing: -.2px; }
+  .callout .d { font-size: 6.8px; color: #a9bdd1; margin-top: 1.4mm; line-height: 1.5; }
+  .callout .pill {
+    display: inline-block; margin-top: 3mm; background: #10b981; color: #04241a;
+    border-radius: 99px; padding: 1.8mm 3.4mm; font-size: 7px; font-weight: 800;
+  }
+  .tip {
+    margin-top: 5mm; border-left: 1.2mm solid #10b981; background: #eafaf3;
+    border-radius: 0 2.5mm 2.5mm 0; padding: 3mm 3.5mm;
+  }
+  .tip .h { font-size: 6.4px; text-transform: uppercase; letter-spacing: 1.2px; color: #047857; font-weight: 800; }
+  .tip p { font-size: 7.1px; margin-top: 1mm; color: #475569; line-height: 1.5; }
+  .mini-phone {
+    margin-top: 4.5mm; width: 38mm; border-radius: 5mm; padding: 1.4mm;
+    background: #0b1828; box-shadow: 0 4mm 9mm rgba(15,23,42,.16); transform: rotate(-2deg);
+  }
+  .mini-phone img { width: 100%; display: block; border-radius: 3.6mm; }
+
+  .pagetag {
+    position: absolute; bottom: 5mm; left: 9mm; right: 9mm;
+    display: flex; justify-content: space-between; font-size: 5.8px; color: #94a3b8; font-weight: 600;
+    border-top: 1px solid #e2e8f0; padding-top: 2mm;
+  }
+  .outside .pagetag { color: #6f869e; border-top-color: rgba(148,163,184,.16); }
+</style>
+</head>
+<body>
+
+<!-- SISI LUAR: flap dalam | sampul belakang | sampul depan -->
+<div class="sheet outside">
+  <div class="panel flap">
+    <div class="brand">
+      <div class="logo">L</div>
+      <div>
+        <div class="nm" style="font-size:13px">Langgananku</div>
+      </div>
+    </div>
+    <h3 style="margin-top:14mm">Tentang aplikasi</h3>
+    <p>Langgananku adalah pelacak langganan digital yang sederhana, cepat, dan menjaga privasi. Semua data tersimpan di perangkatmu — tanpa akun, tanpa server, tanpa iklan.</p>
+    <div class="list">
+      <div class="li"><span class="tick">✓</span><span><b>Dibuat untuk Indonesia.</b> Format Rupiah, tanggal lokal, dan bahasa Indonesia.</span></div>
+      <div class="li"><span class="tick">✓</span><span><b>Ringan & offline.</b> Buka kapan saja tanpa koneksi internet.</span></div>
+      <div class="li"><span class="tick">✓</span><span><b>Enam kategori.</b> Hiburan, musik, produktivitas, cloud, kesehatan, lainnya.</span></div>
+    </div>
+    <div class="mini-shot">
+      <img src="../.builder/artifacts/build/web/detail.png" alt="Detail langganan">
+    </div>
+    <div class="pagetag"><span>Langgananku · v1.0</span><span>Flap dalam</span></div>
+  </div>
+
+  <div class="panel back">
+    <div>
+      <div class="biglogo">L</div>
+      <h2 style="margin-top:5mm">Kelola langganan, <em>tanpa drama.</em></h2>
+      <p class="desc">Total bulanan otomatis, pengingat tagihan terdekat, dan patungan yang adil. Semua dalam satu aplikasi yang ringan dan bisa offline.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">6</div><div class="l">Kategori</div></div>
+        <div class="stat"><div class="n">3 hari</div><div class="l">Pengingat</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Lokal</div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“Akhirnya aku tahu total langganan yang benar-benar aku bayar tiap bulan. Yang nggak dipakai tinggal nonaktif.”</p>
+        <div class="who">Rani · mahasiswa</div>
+      </div>
+    </div>
+    <div>
+      <div class="cta">Coba Langgananku →</div>
+      <div class="fine">Tersedia sebagai aplikasi Android dan web.<br>Gratis · tanpa akun · data tetap di perangkatmu.</div>
+      <div class="rule"></div>
+      <div class="fine" style="margin-top:0">Dibangun dengan Flutter, Riverpod, dan shared_preferences.<br>Antarmuka sepenuhnya berbahasa Indonesia.</div>
+    </div>
+    <div class="pagetag"><span>langgananku.app</span><span>Sampul belakang</span></div>
+  </div>
+
+  <div class="panel cover">
+    <div class="brand">
+      <div class="logo">L</div>
+      <div>
+        <div class="nm">Langgananku</div>
+        <div class="tg">Pelacak langganan digital</div>
+      </div>
+    </div>
+    <div class="kicker">Satu aplikasi, semua tagihan</div>
+    <h1>Semua langganan, <em>satu tempat.</em></h1>
+    <p class="sub">Tahu persis ke mana uang langgananmu pergi — dan siapa yang belum bayar patungan.</p>
+    <div class="chips">
+      <span class="chip">Total otomatis</span>
+      <span class="chip">Pengingat 3 hari</span>
+      <span class="chip">Patungan adil</span>
+    </div>
+    <div class="float">🔔 Netflix · 3 hari lagi</div>
+    <div class="phone">
+      <img src="../.builder/artifacts/build/web/home.png" alt="Beranda Langgananku">
+    </div>
+    <div class="pagetag"><span>Langkah awal yang lebih tenang</span><span>Sampul depan</span></div>
+  </div>
+</div>
+
+<!-- SISI DALAM: tiga panel -->
+<div class="sheet inside">
+  <div class="panel">
+    <div class="eyebrow">Satu pandangan</div>
+    <h2>Semua tagihan, dalam satu layar.</h2>
+    <p>Beranda merangkum total pengeluaran bulanan, tagihan terdekat, grafik kategori, dan daftar langganan aktif maupun nonaktif.</p>
+    <div class="shot-frame">
+      <img src="../.builder/artifacts/build/web/home.png" alt="Beranda">
+    </div>
+    <div class="pagetag"><span>01 · Beranda</span><span>Total & tagihan terdekat</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">Cara kerjanya</div>
+    <h2>Mulai dalam tiga langkah.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <div>
+          <div class="t">Tambahkan langganan</div>
+          <div class="d">Isi nama, biaya, siklus bulanan atau tahunan, tanggal mulai, dan jumlah orang patungan.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <div>
+          <div class="t">Lihat ringkasannya</div>
+          <div class="d">Total bulanan dan biaya per orang langsung dihitung otomatis, sesuai aturan pembulatan.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <div>
+          <div class="t">Tenang, tagihan terpantau</div>
+          <div class="d">Badge pengingat muncul tiga hari sebelum jatuh tempo. Nonaktifkan yang tidak dipakai.</div>
+        </div>
+      </div>
+    </div>
+    <div class="mini-phone">
+      <img src="../.builder/artifacts/build/web/form.png" alt="Form langganan">
+    </div>
+    <div class="pagetag"><span>02 · Tambah & ubah</span><span>Form yang jelas</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">Fitur unggulan</div>
+    <h2>Kecil, tapi benar-benar berguna.</h2>
+    <div class="checklist">
+      <div class="check"><span class="ok">✓</span><span><b>Total bulanan akurat.</b> Langganan tahunan dihitung ke nilai bulanan.</span></div>
+      <div class="check"><span class="ok">✓</span><span><b>Pengingat 3 hari.</b> Tagihan terdekat tampil dengan badge hari.</span></div>
+      <div class="check"><span class="ok">✓</span><span><b>Patungan per orang.</b> Dibulatkan ke atas per Rp100.</span></div>
+      <div class="check"><span class="ok">✓</span><span><b>Grafik kategori.</b> Tahu pos pengeluaran terbesar.</span></div>
+      <div class="check"><span class="ok">✓</span><span><b>Aktif / nonaktif.</b> Total menyesuaikan tanpa menghapus data.</span></div>
+      <div class="check"><span class="ok">✓</span><span><b>Data lokal.</b> Tanpa akun, tanpa cloud, bisa offline.</span></div>
+    </div>
+    <div class="callout">
+      <div class="t">Mulai rapikan langgananmu hari ini.</div>
+      <div class="d">Tambahkan langganan pertamamu dan lihat total pengeluaran dalam satu menit.</div>
+      <span class="pill">Coba Langgananku →</span>
+    </div>
+    <div class="tip">
+      <div class="h">Tips hemat</div>
+      <p>Nonaktifkan langganan yang jarang dipakai. Total bulanan langsung menyesuaikan, tanpa menghapus datanya.</p>
+    </div>
+    <div class="pagetag"><span>03 · Fitur</span><span>Langgananku v1.0</span></div>
+  </div>
+</div>
+
+</body>
+</html>
